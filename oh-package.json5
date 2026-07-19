@@ -1,0 +1,13 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "travelmemorymuseum",
+  "version": "1.0.0",
+  "description": "旅忆・鸿蒙旅行数字记忆馆 — HarmonyOS 原生应用 + 原子化元服务",
+  "main": "",
+  "author": "LvYi",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.19"
+  }
+}

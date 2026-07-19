@@ -1,0 +1,18 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/DiaryEditorPage",
+    "pages/DiarySocialPage",
+    "pages/StorageSettingsPage",
+    "pages/AuthSignInPage",
+    "pages/AuthVerifyPage",
+    "pages/TimelinePage",
+    "pages/FootprintMapPage",
+    "pages/GhostPuzzlePage",
+    "pages/MemoryDetailPage",
+    "pages/CheckInPage",
+    "pages/TripEditorPage",
+    "pages/DistributedFlowPage",
+    "pages/OnDeviceClassifyPage"
+  ]
+}

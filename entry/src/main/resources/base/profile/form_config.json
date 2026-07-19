@@ -1,0 +1,68 @@
+{
+  "forms": [
+    {
+      "name": "TripGlanceCard",
+      "displayName": "$string:form_trip_glance_name",
+      "description": "$string:form_trip_glance_desc",
+      "src": "./ets/widgets/TripGlanceCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "isDefault": true,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "08:00",
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2",
+        "2*4"
+      ],
+      "formConfigAbility": "ability://entry/EntryAbility"
+    },
+    {
+      "name": "CheckInCard",
+      "displayName": "$string:form_checkin_name",
+      "description": "$string:form_checkin_desc",
+      "src": "./ets/widgets/CheckInCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "isDefault": false,
+      "updateEnabled": true,
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2"
+      ],
+      "formConfigAbility": "ability://entry/EntryAbility"
+    },
+    {
+      "name": "YearFootprintCard",
+      "displayName": "$string:form_year_footprint_name",
+      "description": "$string:form_year_footprint_desc",
+      "src": "./ets/widgets/YearFootprintCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "colorMode": "auto",
+      "isDefault": false,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "09:00",
+      "updateDuration": 24,
+      "defaultDimension": "2*4",
+      "supportDimensions": [
+        "2*4",
+        "4*4"
+      ],
+      "formConfigAbility": "ability://entry/EntryAbility"
+    }
+  ]
+}

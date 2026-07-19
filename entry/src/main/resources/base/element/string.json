@@ -1,0 +1,72 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "旅忆・鸿蒙旅行数字记忆馆主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "旅行数字记忆馆入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "旅忆"
+    },
+    {
+      "name": "form_ability_label",
+      "value": "旅忆元服务卡片"
+    },
+    {
+      "name": "form_ability_desc",
+      "value": "桌面/负一屏旅行行程、打卡与足迹卡片"
+    },
+    {
+      "name": "form_trip_glance_name",
+      "value": "行程速览"
+    },
+    {
+      "name": "form_trip_glance_desc",
+      "value": "无需打开应用，快速查看当前行程"
+    },
+    {
+      "name": "form_checkin_name",
+      "value": "一键打卡"
+    },
+    {
+      "name": "form_checkin_desc",
+      "value": "抵达景点后一键记录旅行瞬间"
+    },
+    {
+      "name": "form_year_footprint_name",
+      "value": "年度足迹"
+    },
+    {
+      "name": "form_year_footprint_desc",
+      "value": "浏览全年旅行足迹概览"
+    },
+    {
+      "name": "permission_internet_reason",
+      "value": "用于可选云端备份与小艺语音联动"
+    },
+    {
+      "name": "permission_location_reason",
+      "value": "用于足迹地图、地理围栏打卡提醒与行程定位"
+    },
+    {
+      "name": "permission_camera_reason",
+      "value": "用于旅途拍照记录"
+    },
+    {
+      "name": "permission_microphone_reason",
+      "value": "用于语音随笔录制与端侧转写"
+    },
+    {
+      "name": "permission_media_reason",
+      "value": "用于读取与归档旅行照片、票据素材"
+    },
+    {
+      "name": "permission_distributed_reason",
+      "value": "用于多设备分布式文件同步与任务流转"
+    }
+  ]
+}

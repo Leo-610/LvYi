@@ -1,0 +1,4 @@
+# 复制为 local.properties（setup-deveco.sh 也会自动生成）
+# macOS 常见路径示例：
+sdk.dir=/Applications/DevEco-Studio.app/Contents/sdk
+hwsdk.dir=/Applications/DevEco-Studio.app/Contents/sdk

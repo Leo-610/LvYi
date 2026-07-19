@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>01-作品说明文档+羊了个咩</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm; }
+    :root {
+      --ink: #1a1a1a;
+      --muted: #555;
+      --line: #ddd;
+      --brand: #0b6e4f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 11pt;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 24px;
+      background: #f5f5f5;
+    }
+    .sheet {
+      background: #fff;
+      padding: 28px 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    h1 { font-size: 22pt; text-align: center; margin: 0 0 8px; color: var(--brand); }
+    h2 { font-size: 14pt; border-bottom: 2px solid var(--brand); padding-bottom: 4px; margin-top: 28px; page-break-after: avoid; }
+    h3 { font-size: 12pt; margin-top: 16px; page-break-after: avoid; }
+    .meta { text-align: center; color: var(--muted); font-size: 10.5pt; margin-bottom: 20px; }
+    .cover-table, table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 10.5pt; }
+    th, td { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+    th { background: #f0f7f4; text-align: left; width: 28%; }
+    pre, code {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 9pt;
+      background: #f7f7f7;
+    }
+    pre {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    .tip {
+      background: #fff8e6;
+      border: 1px solid #f0d78c;
+      padding: 10px 12px;
+      font-size: 10pt;
+      margin-bottom: 18px;
+    }
+    .appendix { page-break-before: always; }
+    .sign { margin-top: 24px; line-height: 2; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print tip">
+    <b>导出 PDF：</b>浏览器打开本页 → 打印 → 另存为 PDF → 命名为
+    <code>01-作品说明文档+羊了个咩.pdf</code>。
+    主体建议勾选页码；附录从「附录」起可不计入 20 页限制。正式提交前请把内容誊入<strong>官网统一 Word 模板</strong>再导出（若组委会强制模板）。
+  </div>
+
+  <div class="sheet">
+    <h1>旅忆鸿蒙</h1>
+    <p class="meta">
+      作品说明文档 · 应用创新赛道<br/>
+      参赛队伍：羊了个咩　｜　完整名称：旅忆・鸿蒙旅行数字记忆馆<br/>
+      Bundle：com.lvyi.travelmemory
+    </p>
+
+    <table class="cover-table">
+      <tr><th>作品名称</th><td>旅忆鸿蒙</td></tr>
+      <tr><th>参赛队伍</th><td>羊了个咩</td></tr>
+      <tr><th>作品方向</th><td>应用创新</td></tr>
+      <tr><th>一句话简介</th><td>基于 HarmonyOS 的旅行数字记忆馆：本地珍藏与云端同步，足迹打卡与回忆留在手机与元服务卡片上。</td></tr>
+      <tr><th>工程形态</th><td>HarmonyOS 原生（ArkTS / Stage）+ 原子化元服务</td></tr>
+    </table>
+
+    <h2>1 作品概述</h2>
+    <h3>1.1 背景与痛点</h3>
+    <p>旅行结束后，照片散落相册、票据塞进钱包、行程写在备忘录、轨迹留在地图——素材多端割裂、难检索、难回顾。结伴出行更难汇总；离线时云相册不可用；桌面缺少「一眼行程 / 一键打卡」的轻入口。</p>
+    <h3>1.2 定位</h3>
+    <p><b>旅忆鸿蒙</b>面向旅游爱好者与在校出行学生，提供鸿蒙原生旅行数字记忆馆：记（日记/打卡）、收（本地必存+可选云端）、看（时间轴/足迹/元服务卡片）、传（手机→平板分布式流转）、智（端侧离线图像分类）。</p>
+    <h3>1.3 目标用户</h3>
+    <table>
+      <tr><th>用户</th><th>诉求</th></tr>
+      <tr><td>独自旅行者</td><td>轻量记录、离线可用、事后整理</td></tr>
+      <tr><td>结伴出行者</td><td>素材汇总、多设备协同</td></tr>
+      <tr><td>鸿蒙多设备用户</td><td>手机编辑、平板排版、桌面卡片速览</td></tr>
+    </table>
+
+    <h2>2 竞品与可行性</h2>
+    <table>
+      <tr><th>类型</th><th>不足</th><th>本作品</th></tr>
+      <tr><td>系统相册</td><td>无行程语义与打卡卡片</td><td>旅行语义归档 + 元服务</td></tr>
+      <tr><td>云相册/笔记</td><td>强依赖网络、非鸿蒙原生</td><td>本地优先 + ArkTS 原生</td></tr>
+      <tr><td>旅行攻略类 App</td><td>偏消费决策</td><td>以记忆沉淀与多端协同为主</td></tr>
+    </table>
+    <p>技术上 Stage 工程可在 Pura 90 等模拟器编译运行；Supabase 云端与登录已就绪；元服务、流转页、分类页已落地，匹配应用创新赛道。</p>
+
+    <h2>3 创新点（应用创新）</h2>
+    <table>
+      <tr><th>编号</th><th>创新点</th><th>说明</th></tr>
+      <tr><td>I1</td><td>原子化元服务</td><td>行程速览 / 一键打卡 / 年度足迹三卡片</td></tr>
+      <tr><td>I2</td><td>分布式协同</td><td>手机→平板素材同步与任务流转演示</td></tr>
+      <tr><td>I3</td><td>多端自适应</td><td>一套 ArkUI 适配 phone / tablet / wearable / 2in1</td></tr>
+      <tr><td>I4</td><td>端侧离线 AI</td><td>本地图像分类，推理不上云</td></tr>
+      <tr><td>I5</td><td>双存储</td><td>Preferences 本地 + Supabase 云端</td></tr>
+      <tr><td>I6</td><td>场景感知与安全</td><td>地理围栏打卡、生物认证私密档案骨架</td></tr>
+    </table>
+
+    <h2>4 系统架构与技术方案</h2>
+    <pre>表现层：Index / 日记 / 登录 / 时间轴 / 足迹 / 流转 / AI
+元服务层：TravelFormAbility + 三卡片
+业务层：DiaryStorage / Auth / MemoryRepository
+能力层：Distributed / OnDeviceAI / Geofence / SecureArchive
+数据层：Preferences ↔ Supabase Auth + diary_entries</pre>
+    <h3>4.1 关键能力</h3>
+    <table>
+      <tr><th>能力</th><th>用途</th><th>落点</th></tr>
+      <tr><td>Form Kit</td><td>桌面卡片</td><td>widgets/*</td></tr>
+      <tr><td>Preferences</td><td>本地日记</td><td>LocalDiaryStore</td></tr>
+      <tr><td>NetworkKit</td><td>云端 REST/Auth</td><td>CloudDiaryStore / AuthService</td></tr>
+      <tr><td>分布式（演示）</td><td>手机→平板</td><td>DistributedFlowPage</td></tr>
+      <tr><td>端侧 AI（演示）</td><td>图像分类</td><td>OnDeviceClassifyPage</td></tr>
+    </table>
+    <h3>4.2 存储与登录</h3>
+    <p>本地模式无需登录；云端模式邮箱验证码登录（首次即注册，对齐 shiji.ink），上传带 user_id 满足 RLS。云端建表见工程 <code>supabase/setup.sql</code>。</p>
+
+    <h2>5 核心功能</h2>
+    <ol>
+      <li><b>双存储日记：</b>模式切换、写日记、同步状态「已同步/仅本地」。</li>
+      <li><b>登录注册：</b>验证码 / 密码 / 注册三 Tab。</li>
+      <li><b>元服务三卡片：</b>速览、打卡、年度足迹。</li>
+      <li><b>分布式流转页：</b>演示同步与任务状态机。</li>
+      <li><b>端侧分类页：</b>风景/美食/人物/票据等本地分类。</li>
+      <li><b>时间轴 / 足迹 / 围栏打卡骨架。</b></li>
+    </ol>
+
+    <h2>6 体验设计</h2>
+    <p>简洁大气，主路径：打开 →（可选）登录 → 选存储模式 → 写日记/打卡 → 同步 → 回顾。卡片轻触精简信息，进入应用完整编辑。避免花哨装饰干扰记忆内容。</p>
+
+    <h2>7 AI 融合</h2>
+    <p>强调端侧离线智能：分类已落地演示；OCR/转写/总结留接口可替换系统 AI Kit；云端仅同步用户日记，不做云端推理，弱网可用、隐私友好。</p>
+
+    <h2>8 五分钟演示脚本（视频）</h2>
+    <table>
+      <tr><th>时段</th><th>内容</th></tr>
+      <tr><td>0:00–0:30</td><td>痛点 + 作品介绍</td></tr>
+      <tr><td>0:30–1:20</td><td>元服务三卡片</td></tr>
+      <tr><td>1:20–2:20</td><td>写日记与本地/云端</td></tr>
+      <tr><td>2:20–3:10</td><td>验证码登录</td></tr>
+      <tr><td>3:10–4:00</td><td>分布式流转</td></tr>
+      <tr><td>4:00–4:40</td><td>端侧分类</td></tr>
+      <tr><td>4:40–5:00</td><td>价值收束</td></tr>
+    </table>
+    <p>视频文件命名：<code>02-演示视频+羊了个咩.mp4</code></p>
+
+    <h2>9 运行与测试</h2>
+    <ul>
+      <li>DevEco 6.1.x；设备选 Pura 90 等手机模拟器（勿选轻量级穿戴）。</li>
+      <li>工程路径使用英文：HarmonyProjects/TravelMemoryMuseum。</li>
+      <li>启动后自动配置云端；登录后切换云端模式写日记并同步验证。</li>
+    </ul>
+    <p><b>已知限制：</b>分布式/部分 AI 在模拟器为可演示骨架；图片云 Storage 为后续项；需配置自动签名。</p>
+
+    <h2>10 总结与展望</h2>
+    <p>旅忆鸿蒙以鸿蒙原生能力构建旅行记忆闭环，落地元服务、双存储与登录、分布式与端侧 AI 演示，契合应用创新。展望：真机 CoreVision、图片云同步、碰一碰结伴合并、小艺联动、智慧屏相册。</p>
+
+    <h2>11 原创性声明</h2>
+    <p>本作品《旅忆鸿蒙》由队伍「羊了个咩」独立设计开发；第三方服务（如 Supabase）已说明。同意按大赛规则展示。</p>
+    <div class="sign">
+      队长签字：__________　　队员签字：__________<br/>
+      指导教师（如有）：__________　　日期：____年__月__日
+    </div>
+
+    <div class="appendix">
+      <h2>附录 A 评审对照（不计入 20 页）</h2>
+      <table>
+        <tr><th>关注点</th><th>覆盖</th><th>证据</th></tr>
+        <tr><td>原子化元服务</td><td>是</td><td>Form 三卡片</td></tr>
+        <tr><td>分布式协同</td><td>是</td><td>DistributedFlowPage</td></tr>
+        <tr><td>端侧 AI</td><td>是</td><td>OnDeviceClassifyPage</td></tr>
+        <tr><td>多端适配</td><td>是</td><td>BreakpointSystem</td></tr>
+        <tr><td>场景实用</td><td>是</td><td>日记/打卡/足迹</td></tr>
+      </table>
+
+      <h2>附录 B 提交清单</h2>
+      <table>
+        <tr><th>文件</th><th>命名</th></tr>
+        <tr><td>说明文档 PDF</td><td>01-作品说明文档+羊了个咩.pdf</td></tr>
+        <tr><td>演示视频</td><td>02-演示视频+羊了个咩.mp4</td></tr>
+        <tr><td>源码/HAP zip</td><td>03-旅忆鸿蒙+羊了个咩.zip</td></tr>
+      </table>
+      <p>限上传 10 次，请定稿后上传。</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Keep public APIs for distributed / form extensions during release builds.
+-keep-property-name
+-keep-global-name

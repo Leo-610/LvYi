@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅忆｜答辩流程图</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'base', themeVariables: {
+      primaryColor: '#d7e6ff', primaryTextColor: '#1A2433', primaryBorderColor: '#2F6BFF',
+      lineColor: '#5C6B80', fontFamily: 'Noto Sans SC'
+    }});
+  </script>
+  <style>
+    :root { --brand:#2F6BFF; --bg:#EEF3FA; --text:#1A2433; --muted:#5C6B80; --glass:rgba(255,255,255,.8); }
+    body { margin:0; font-family:"Noto Sans SC",sans-serif; color:var(--text);
+      background:radial-gradient(900px 400px at 0% 0%,#d7e6ff,transparent 50%), var(--bg); }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 18px 60px; }
+    h1 { font-family:"ZCOOL XiaoWei",serif; color:var(--brand); margin:0 0 8px; }
+    .nav a { color:var(--brand); text-decoration:none; margin-right:14px; font-size:14px; }
+    .card { background:var(--glass); backdrop-filter:blur(14px); border:1px solid #fff; border-radius:18px;
+      padding:18px; margin-top:18px; box-shadow:0 12px 40px rgba(47,107,255,.08); }
+    .card h2 { margin:0 0 10px; font-size:18px; }
+    .card p { color:var(--muted); font-size:13px; line-height:1.55; margin:0 0 12px; }
+    .mermaid { background:#fff; border-radius:12px; padding:12px; overflow:auto; }
+    .script { display:grid; gap:8px; }
+    .script div { background:#fff; border-radius:10px; padding:10px 12px; font-size:13px; border-left:3px solid var(--brand); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="./">← 返回交互预览</a>
+      <a href="./#flow-demo">分布式演示</a>
+      <a href="./#ai-demo">端侧 AI 演示</a>
+    </div>
+    <h1>答辩流程图</h1>
+    <p style="color:var(--muted);font-size:14px;">建议顺序：元服务卡片 → 手机到平板流转 → 端侧图像分类 → 价值收束</p>
+
+    <section class="card">
+      <h2>1. 开场：痛点 → 方案</h2>
+      <div class="mermaid">
+flowchart LR
+  A[痛点：素材分散 / 多端割裂] --> B[旅忆：鸿蒙原生记忆馆]
+  B --> C[元服务随时记]
+  B --> D[分布式无感传]
+  B --> E[端侧 AI 离线归档]
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 真机元服务卡片</h2>
+      <p>桌面三卡片免打开完成核心动作，对应 FormExtensionAbility。</p>
+      <div class="mermaid">
+flowchart TB
+  C1[行程速览] -->|open_trip| Home[应用首页]
+  C2[一键打卡] -->|check_in| Repo[(本地记忆馆)]
+  C2 --> Page[打卡页]
+  C3[年度足迹] -->|open_footprint| Map[足迹地图]
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 分布式主链路：手机 → 平板</h2>
+      <div class="mermaid">
+sequenceDiagram
+  participant Phone as 手机
+  participant Bus as 分布式软总线
+  participant Tablet as 平板
+  Phone->>Phone: 选中旅途素材
+  Phone->>Bus: 同步 + 任务流转
+  Bus->>Tablet: 文件到达
+  Tablet->>Tablet: 大屏排版
+  Tablet-->>Phone: DONE 回执
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. 端侧 AI：本地图像分类</h2>
+      <div class="mermaid">
+flowchart LR
+  Photo[照片/票据] --> NPU[端侧推理 不上云]
+  NPU --> T1[风景]
+  NPU --> T2[美食]
+  NPU --> T3[人物]
+  NPU --> T4[车票门票]
+  T1 --> Arch[自动归档]
+  T4 --> OCR[OCR 填行程]
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. 两分钟演示脚本</h2>
+      <div class="script">
+        <div><strong>0:00–0:20</strong> 桌面三卡片：免打开、打卡写入</div>
+        <div><strong>0:20–1:00</strong> 手机→平板流转：状态条 CAPTURED → DONE</div>
+        <div><strong>1:00–1:40</strong> 端侧分类：标签 / 置信度 / 离线引擎</div>
+        <div><strong>1:40–2:00</strong> 收束：原生 Kit，无 Web 套壳，无云端大模型</div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

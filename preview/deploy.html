@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅忆｜真机部署向导</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #2F6BFF;
+      --ok: #1f9d63;
+      --warn: #c98900;
+      --bg: #EEF3FA;
+      --text: #1A2433;
+      --muted: #5C6B80;
+      --glass: rgba(255,255,255,.82);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans SC", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 0% 0%, #d7e6ff, transparent 55%),
+        radial-gradient(700px 360px at 100% 0%, #fff1c2, transparent 50%),
+        var(--bg);
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 80px; }
+    h1 { font-family: "ZCOOL XiaoWei", serif; color: var(--brand); margin: 0; font-size: 34px; }
+    .sub { color: var(--muted); margin: 8px 0 18px; font-size: 14px; line-height: 1.5; }
+    .nav a { color: var(--brand); text-decoration: none; margin-right: 14px; font-size: 14px; }
+    .progress {
+      height: 10px; background: #e2e9f4; border-radius: 999px; overflow: hidden; margin: 18px 0 8px;
+    }
+    .progress > i {
+      display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brand), #6aa0ff);
+      transition: width .3s ease;
+    }
+    .pct { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .step {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 30px rgba(26,36,51,.05);
+    }
+    .step.done { border-color: rgba(31,157,99,.35); }
+    .step h2 {
+      margin: 0;
+      font-size: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .step h2 input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--ok); }
+    .step p { margin: 8px 0 0 28px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .step code, .cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #f0f4fb;
+      border-radius: 8px;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    .cmd-block {
+      margin: 10px 0 0 28px;
+      background: #152238;
+      color: #e8eefc;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      position: relative;
+    }
+    .copy {
+      position: absolute; right: 8px; top: 8px;
+      border: 0; border-radius: 999px; padding: 4px 10px;
+      background: var(--brand); color: #fff; font-size: 11px; cursor: pointer;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0 28px; }
+    .btn {
+      border: 1px solid #d7e0ec; background: #fff; color: var(--text);
+      border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 13px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .btn.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .tip {
+      margin-top: 16px; padding: 14px 16px; border-radius: 14px;
+      background: rgba(245,197,66,.18); color: #7a5a00; font-size: 13px; line-height: 1.55;
+    }
+    .okbox {
+      margin-top: 16px; padding: 14px 16px; border-radius: 14px;
+      background: rgba(31,157,99,.12); color: #0f6b42; font-size: 13px; line-height: 1.55;
+      display: none;
+    }
+    .okbox.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav">
+      <a href="./">交互预览</a>
+      <a href="./defense.html">答辩流程图</a>
+    </div>
+    <h1>真机部署向导</h1>
+    <p class="sub">
+      目标：安装 DevEco → 签名运行到鸿蒙手机 → 桌面挂上三张元服务卡片。<br/>
+      当前环境检测不到 DevEco 时，需你先完成第 1 步下载安装（需华为账号，约数 GB）。
+    </p>
+
+    <div class="progress"><i id="bar"></i></div>
+    <div class="pct" id="pct">完成 0 / 8</div>
+
+    <section class="step" data-step="1">
+      <h2><input type="checkbox" /> 1. 下载并安装 DevEco Studio（macOS ARM）</h2>
+      <p>打开华为下载中心，登录账号，下载 <strong>macOS (ARM/Apple 芯片)</strong> 版本，将 App 拖入「应用程序」。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://developer.huawei.com/consumer/cn/download/" target="_blank" rel="noreferrer">打开下载中心</a>
+        <a class="btn" href="https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-software-download" target="_blank" rel="noreferrer">安装文档</a>
+      </div>
+    </section>
+
+    <section class="step" data-step="2">
+      <h2><input type="checkbox" /> 2. 配置 DevEco 代理（Clash 混合端口 7890）</h2>
+      <p>Settings → HTTP Proxy → Manual → Host <code>127.0.0.1</code> Port <code>7890</code>。避免 SDK 下载失败。</p>
+    </section>
+
+    <section class="step" data-step="3">
+      <h2><input type="checkbox" /> 3. 用脚本打开旅忆工程</h2>
+      <p>安装完成后在「终端」执行：</p>
+      <div class="cmd-block"><button class="copy" data-copy="cmd1">复制</button><span id="cmd1">cd "/Users/liuyiming/Documents/数字旅行记忆馆/TravelMemoryMuseum"
+zsh ./scripts/setup-deveco.sh</span></div>
+      <p>若还在下载，可后台等待安装完成自动打开：</p>
+      <div class="cmd-block"><button class="copy" data-copy="cmd2">复制</button><span id="cmd2">zsh "/Users/liuyiming/Documents/数字旅行记忆馆/TravelMemoryMuseum/scripts/wait-and-open-deveco.sh"</span></div>
+    </section>
+
+    <section class="step" data-step="4">
+      <h2><input type="checkbox" /> 4. 自动签名</h2>
+      <p>DevEco 内：File → Project Structure → Signing Configs → 勾选 <strong>Automatically generate signature</strong> → 登录华为账号 → Apply。</p>
+      <p>Bundle：<code>com.lvyi.travelmemory</code>（已在 AppScope/app.json5 配置）</p>
+    </section>
+
+    <section class="step" data-step="5">
+      <h2><input type="checkbox" /> 5. 手机开开发者模式并连接</h2>
+      <p>关于手机连点版本号 → 开发人员选项打开 USB/无线调试 → 用数据线连接 Mac → DevEco 设备栏选中手机。</p>
+    </section>
+
+    <section class="step" data-step="6">
+      <h2><input type="checkbox" /> 6. Run 安装「旅忆」并冷启动一次</h2>
+      <p>点击绿色 Run。安装成功后<strong>务必打开一次应用</strong>，否则桌面可能搜不到服务卡片。</p>
+    </section>
+
+    <section class="step" data-step="7">
+      <h2><input type="checkbox" /> 7. 桌面挂三张元服务卡片</h2>
+      <p>桌面空白处长按 → 服务卡片 / 原子化服务 → 搜索「旅忆」→ 添加：</p>
+      <p>
+        ✅ 行程速览　✅ 一键打卡　✅ 年度足迹
+      </p>
+    </section>
+
+    <section class="step" data-step="8">
+      <h2><input type="checkbox" /> 8. 验收交互</h2>
+      <p>
+        行程速览轻触 → 进首页<br/>
+        一键打卡点「打卡」→ 写入素材并打开打卡页<br/>
+        年度足迹轻触 → 进足迹地图
+      </p>
+    </section>
+
+    <div class="tip">
+      <strong>我能替你自动完成的部分：</strong>工程代码、Form 卡片、签名说明、打开下载页、安装后一键拉起工程。<br/>
+      <strong>必须你本机完成的部分：</strong>华为账号登录下载 DevEco（数 GB）、手机开发者调试授权、DevEco 内点 Run。
+    </div>
+    <div class="okbox" id="allDone">
+      全部勾选完成 🎉 真机元服务链路已就绪。可继续演示「手机→平板流转」与「端侧图像分类」。
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'lvyi_deploy_checks_v1';
+    const steps = [...document.querySelectorAll('.step')];
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+
+    function sync() {
+      let done = 0;
+      steps.forEach((el) => {
+        const id = el.dataset.step;
+        const box = el.querySelector('input[type=checkbox]');
+        box.checked = !!saved[id];
+        el.classList.toggle('done', box.checked);
+        if (box.checked) done += 1;
+        box.onchange = () => {
+          saved[id] = box.checked;
+          localStorage.setItem(KEY, JSON.stringify(saved));
+          sync();
+        };
+      });
+      const pct = Math.round((done / steps.length) * 100);
+      document.getElementById('bar').style.width = pct + '%';
+      document.getElementById('pct').textContent = `完成 ${done} / ${steps.length}`;
+      document.getElementById('allDone').classList.toggle('show', done === steps.length);
+    }
+
+    document.querySelectorAll('.copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.copy;
+        const text = document.getElementById(id).innerText;
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '已复制';
+        setTimeout(() => (btn.textContent = '复制'), 1200);
+      });
+    });
+
+    sync();
+  </script>
+</body>
+</html>
