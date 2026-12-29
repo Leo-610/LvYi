@@ -6,13 +6,44 @@ import { DiaryStorageService } from '../services/storage/DiaryStorageService';
 import { AmapHtmlBuilder } from '../services/amap/AmapHtmlBuilder';
 import { PuzzleChapterRegistry } from '../services/puzzle/PuzzleChapterRegistry';
 
+class MapPinDataSource implements IDataSource {
+  private listeners: DataChangeListener[] = [];
+  pins: MapPin[] = [];
+
+  totalCount(): number {
+    return this.pins.length;
+  }
+
+  getData(index: number): MapPin {
+    return this.pins[index];
+  }
+
+  registerDataChangeListener(listener: DataChangeListener): void {
+    if (this.listeners.indexOf(listener) < 0) {
+      this.listeners.push(listener);
+    }
+  }
+
+  unregisterDataChangeListener(listener: DataChangeListener): void {
+    const index: number = this.listeners.indexOf(listener);
+    if (index >= 0) {
+      this.listeners.splice(index, 1);
+    }
+  }
+
+  replaceAll(pins: MapPin[]): void {
+    this.pins = pins;
+    this.listeners.forEach((listener: DataChangeListener) => listener.onDataReloaded());
+  }
+}
+
 /**
  * 足迹地图：高德卫星实景 + 本地/云端公开点位 + 红旗进幽灵闯关
  */
 @Component
 export struct FootprintMapPanel {
   @State filter: MapFilter = MapFilter.ALL;
-  @State pins: MapPin[] = [];
+  private pinSource: MapPinDataSource = new MapPinDataSource();
   @State selectedId: string = '';
   @State status: string = '';
   @State sharedCount: number = 0;
@@ -69,17 +100,18 @@ export struct FootprintMapPanel {
     } else {
       this.sharedCount = 0;
     }
-    this.pins = this.buildPins(local, shared, this.filter);
-    if (this.pins.length === 0) {
+    const pins: MapPin[] = this.buildPins(local, shared, this.filter);
+    this.pinSource.replaceAll(pins);
+    if (pins.length === 0) {
       this.status = '暂无足迹点，写日记并绑定地点后会出现在这里';
     } else {
-      this.status = this.pins.length.toString() + ' 处足迹 · 红旗进闯关 · 日记保存时端侧 AI 会推荐章节';
+      this.status = pins.length.toString() + ' 处足迹 · 红旗进闯关 · 日记保存时端侧 AI 会推荐章节';
     }
     this.refreshMapPage();
   }
 
   private refreshMapPage(): void {
-    const html: string = AmapHtmlBuilder.build(this.pins, this.selectedId);
+    const html: string = AmapHtmlBuilder.build(this.pinSource.pins, this.selectedId);
     try {
       this.webController.loadData(html, 'text/html', 'UTF-8', 'https://webapi.amap.com');
     } catch (_e) {
@@ -91,7 +123,7 @@ export struct FootprintMapPanel {
       return;
     }
     const js: string = 'window.setFootprints && window.setFootprints(' +
-      AmapHtmlBuilder.pinsJsArray(this.pins) + ');';
+      AmapHtmlBuilder.pinsJsArray(this.pinSource.pins) + ');';
     try {
       this.webController.runJavaScript(js);
     } catch (_e) {
@@ -240,7 +272,7 @@ export struct FootprintMapPanel {
       }
 
       List({ space: 10 }) {
-        ForEach(this.pins, (pin: MapPin) => {
+        LazyForEach(this.pinSource, (pin: MapPin) => {
           ListItem() {
             Row() {
               Column() {
